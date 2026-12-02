@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04121d;
+  color: #cfeef7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cabinet {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+canvas#game {
+  display: block;
+  width: min(1280px, 96vw);
+  height: auto;
+  border: 2px solid #19e3ff;
+  border-radius: 10px;
+  box-shadow: 0 0 32px rgba(25, 227, 255, 0.35), 0 0 90px rgba(255, 45, 149, 0.18);
+  background: #062033;
+}
+
+.cabinet-note {
+  margin: 0;
+  max-width: 1280px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #7fa8b8;
+}
+
+/* Staged screenshots (?shot=): the canvas alone, exactly 1280x720, no page
+   chrome — so the screenshot is the game itself, pixel for pixel. */
+body.shot { background: #062033; }
+body.shot .cabinet { padding: 0; gap: 0; min-height: 0; }
+body.shot .cabinet-note { display: none; }
+body.shot canvas#game {
+  width: 1280px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
